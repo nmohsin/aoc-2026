@@ -1,10 +1,16 @@
 # Advent of Code 2026. Toolchains come from mise.toml (run `mise install` once).
-# Usage: make test | make run DAY=03 | make run-py DAY=03 INPUT=path
+# Usage: make test | make fetch DAY=3 | make new DAY=3 LANG=py | make run DAY=03 | make run-py DAY=03 INPUT=path
 DAY ?= 00
-INPUT ?= $(CURDIR)/inputs/day$(DAY).txt
+# LANG (py|go|java) is for make new; it defaults to py (an env locale LANG is ignored).
+FORCE ?=
+INPUT ?= $(CURDIR)/inputs/day$(DD).txt
 MISE := mise exec --
 
-.PHONY: test test-py test-go test-java run run-py run-go run-java
+.PHONY: test test-py test-go test-java run run-py run-go run-java fetch new
+
+# Day number as an integer (03 -> 3) and as two digits (3 -> 03) for file names.
+N = $(shell expr $(DAY) + 0)
+DD = $(shell printf '%02d' $(N))
 
 test: test-py test-go test-java
 
@@ -20,10 +26,18 @@ test-java:
 run: run-py run-go run-java
 
 run-py:
-	@cd python && $(MISE) uv run python -m solutions.day$(DAY) $(INPUT)
+	@cd python && $(MISE) uv run python -m solutions.day$(DD) $(INPUT)
 
 run-go:
-	@cd go && $(MISE) go run ./day$(DAY) $(INPUT)
+	@cd go && $(MISE) go run ./day$(DD) $(INPUT)
 
 run-java:
-	@cd java && $(MISE) ./gradlew run -q --console=plain -Pday=$(DAY) -Pinput=$(INPUT)
+	@cd java && $(MISE) ./gradlew run -q --console=plain -Pday=$(DD) -Pinput=$(INPUT)
+
+# Download inputs/dayNN.txt (cached; FORCE=1 to re-download). Cookie: ~/.config/aoc/session
+fetch:
+	@$(MISE) python scripts/fetch.py $(N) $(if $(FORCE),--force)
+
+# Scaffold a solution + skipped test stub: make new DAY=NN LANG=py|go|java
+new:
+	@$(MISE) python scripts/new.py $(N) $(if $(filter py go java,$(LANG)),$(LANG),py)
