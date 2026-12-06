@@ -27,3 +27,6 @@
 - A shared `run()` helper for Python solutions replaced the unclosed `open()` in the template.
 - Empty `Grid` placeholders were removed in all three languages. Add one when a puzzle needs it.
 - `.vscode/settings.json` points Pylance at `python/.venv` (the file is gitignored).
+- Retro follow-ups: `make puzzle` prints the puzzle text so Claude never handles the cookie; a pre-commit hook
+  (`make hooks`) runs lint, tests and a scaffold check; `CLAUDE.md` was trimmed to conventions the environment
+  can't show (the Make table and layout tree moved to `make help`).
