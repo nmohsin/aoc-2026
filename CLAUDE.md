@@ -46,9 +46,9 @@ Don't use `ls` in scripts or tools: it's aliased to `eza`, which hangs non-inter
 ```
 inputs/dayNN.txt                       gitignored puzzle inputs
 scripts/fetch.py, new.py, clip.py      behind make fetch / new / run (clipboard)
-python/  aoc/ (parse.py: read_input, ints; run.py: run(); grid.py)   solutions/dayNN.py   tests/test_dayNN.py
-go/      aoc/ (ReadInput, Ints; grid.go)              dayNN/main.go + main_test.go
-java/    src/main/java/aoc/{Aoc,Grid,DayNN}.java      src/test/java/aoc/DayNNTest.java
+python/  aoc/ (parse.py: read_input, ints; run.py: run())   solutions/dayNN.py   tests/test_dayNN.py
+go/      aoc/ (ReadInput, Ints)                      dayNN/main.go + main_test.go
+java/    src/main/java/aoc/{Aoc,DayNN}.java      src/test/java/aoc/DayNNTest.java
 ```
 
 Each solution exposes `part1(text)` and `part2(text)` (`Part1` and `Part2` in Go) that take the raw input

@@ -12,6 +12,6 @@ Solutions in Python, Go and Java. Toolchains are pinned in `mise.toml`.
 Puzzle inputs go in `inputs/dayNN.txt` (gitignored, never committed).
 
 Layout: `python/solutions/dayNN.py` (+ `python/aoc/` helpers), `go/dayNN/` (+ `go/aoc/`),
-`java/src/main/java/aoc/DayNN.java` (+ `Aoc`, `Grid`).
+`java/src/main/java/aoc/DayNN.java` (+ `Aoc`).
 
 See CLAUDE.md for the working agreement with Claude, NOTES.md for the per-day log.
