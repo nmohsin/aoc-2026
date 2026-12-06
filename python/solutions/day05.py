@@ -38,22 +38,33 @@ def parse(text: str) -> list[Button]:
     return [parse_button(label) for label in re.findall(r"\[([^\]]+)\]", text)]
 
 
-def reachable(buttons: list[Button], presses: int) -> set[int]:
-    """Every value reachable from 0 in at most `presses` presses (level-by-level BFS)."""
+def reachable(
+    buttons: list[Button], presses: int | None = None, cap: int | None = None
+) -> set[int]:
+    """Every value reachable from 0 in at most `presses` presses (unlimited if None).
+
+    Level-by-level BFS. A press whose result would exceed `cap` does nothing, so it
+    yields the current value, which is already seen; we just drop it.
+    """
     seen = {0}
     frontier = {0}
-    for _ in range(presses):
-        frontier = {press(v) for v in frontier for press in buttons} - seen
+    depth = 0
+    while frontier and (presses is None or depth < presses):
+        nxt = {press(v) for v in frontier for press in buttons}
+        if cap is not None:
+            nxt = {v for v in nxt if v <= cap}
+        frontier = nxt - seen
         seen |= frontier
+        depth += 1
     return seen
 
 
 def part1(text: str) -> int:
-    return sum(reachable(parse(text), 3))
+    return sum(reachable(parse(text), presses=3))
 
 
 def part2(text: str) -> int:
-    return 0
+    return sum(reachable(parse(text), cap=9999))
 
 
 if __name__ == "__main__":

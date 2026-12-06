@@ -1,5 +1,3 @@
-import pytest
-
 from solutions.day05 import part1, part2
 
 EXAMPLE = """\
@@ -11,6 +9,5 @@ def test_part1():
     assert part1(EXAMPLE) == 4268
 
 
-@pytest.mark.skip(reason="TODO: add example + expected answer")
 def test_part2():
-    assert part2(EXAMPLE) == 0
+    assert part2(EXAMPLE) == 35332647
