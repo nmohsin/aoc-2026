@@ -1,7 +1,8 @@
 """Claude Code PostToolUse hook: format the file Claude just edited or wrote.
 
 Reads the hook's JSON from stdin and runs the language's formatter on tool_input.file_path:
-ruff format for .py files (from python/, like `make lint-py`), gofmt -w for .go files.
+ruff format for .py (from python/, like `make lint-py`), gofmt -w for .go,
+google-java-format --replace for .java.
 Formatting only: lint fixes such as removing unused imports could undo a half-finished edit,
 so they stay in `make fmt`. Never blocks: a formatter failure is reported, not fatal.
 """
@@ -19,6 +20,8 @@ def command(path: Path) -> tuple[list[str], Path] | None:
         return ["mise", "exec", "--", "uv", "run", "ruff", "format", str(path)], ROOT / "python"
     if path.suffix == ".go":
         return ["mise", "exec", "--", "gofmt", "-w", str(path)], ROOT / "go"
+    if path.suffix == ".java":
+        return ["mise", "exec", "--", "google-java-format", "--replace", str(path)], ROOT
     return None
 
 

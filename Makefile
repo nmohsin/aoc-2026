@@ -26,10 +26,12 @@ hooks: ## Install the git pre-commit hook (runs lint + test + scaffold check)
 check-scaffold: ## Scaffold a throwaway day in every language and check it lints clean
 	@$(MISE) bash scripts/check_scaffold.sh
 
-# No Java formatter is set up, so fmt covers Python and Go only.
-fmt: ## Format and auto-fix: ruff format + ruff check --fix (python/, scripts/), gofmt -w
+JAVA_SRC = $(shell find java/src -name '*.java')
+
+fmt: ## Format and auto-fix: ruff format + ruff check --fix, gofmt -w, google-java-format
 	cd python && $(MISE) uv run ruff check --fix . ../scripts && $(MISE) uv run ruff format . ../scripts
 	cd go && $(MISE) gofmt -w .
+	$(MISE) google-java-format --replace $(JAVA_SRC)
 
 lint: lint-py lint-go lint-java ## Lint all languages
 
@@ -41,7 +43,8 @@ lint-go: ## go vet + gofmt
 	cd go && $(MISE) go vet ./... && test -z "$$($(MISE) gofmt -l .)"
 
 # build.gradle.kts compiles with -Xlint:all -Werror, so compiling is the lint.
-lint-java: ## javac -Xlint:all -Werror
+lint-java: ## javac -Xlint:all -Werror + google-java-format check
+	$(MISE) google-java-format --dry-run --set-exit-if-changed $(JAVA_SRC)
 	cd java && $(MISE) ./gradlew compileJava compileTestJava --console=plain -q
 
 test: test-py test-go test-java ## Run all test suites

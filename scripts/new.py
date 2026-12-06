@@ -100,19 +100,19 @@ package aoc;
 
 /** Day {n}: TODO puzzle title. */
 public final class Day{n} {{
-    public static long part1(String text) {{
-        return 0;
-    }}
+  public static long part1(String text) {{
+    return 0;
+  }}
 
-    public static long part2(String text) {{
-        return 0;
-    }}
+  public static long part2(String text) {{
+    return 0;
+  }}
 
-    public static void main(String[] args) {{
-        String text = Aoc.readInput({d}, args);
-        System.out.println(part1(text));
-        System.out.println(part2(text));
-    }}
+  public static void main(String[] args) {{
+    String text = Aoc.readInput({d}, args);
+    System.out.println(part1(text));
+    System.out.println(part2(text));
+  }}
 }}
 """
 
@@ -125,21 +125,22 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class Day{n}Test {{
-    private static final String EXAMPLE = """
-            TODO paste example
-            """;
+  private static final String EXAMPLE =
+      """
+      TODO paste example
+      """;
 
-    @Test
-    @Disabled("TODO: add example + expected answer")
-    void part1() {{
-        assertEquals(0, Day{n}.part1(EXAMPLE));
-    }}
+  @Test
+  @Disabled("TODO: add example + expected answer")
+  void part1() {{
+    assertEquals(0, Day{n}.part1(EXAMPLE));
+  }}
 
-    @Test
-    @Disabled("TODO: add example + expected answer")
-    void part2() {{
-        assertEquals(0, Day{n}.part2(EXAMPLE));
-    }}
+  @Test
+  @Disabled("TODO: add example + expected answer")
+  void part2() {{
+    assertEquals(0, Day{n}.part2(EXAMPLE));
+  }}
 }}
 '''
 
