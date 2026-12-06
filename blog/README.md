@@ -1,8 +1,9 @@
 # Blog
 
-Nadeem's personal impressions of each day: the problem, the choices Claude made, anything interesting.
-Posts are `dayNN.md`, written by Nadeem. Claude doesn't write these. See [`../notes/`](../notes/) for the
-session log, which Claude writes.
+Nadeem's personal write-ups, whenever something is worth writing about. There's no per-day schedule and
+the title can be anything. Claude doesn't write these. See [`../notes/`](../notes/) for the per-day session
+log, which Claude writes.
 
-Posts use front matter so they work with GitHub Pages later (not set up yet). Copy
-[`TEMPLATE.md`](TEMPLATE.md) to start one.
+To start a post, copy [`TEMPLATE.md`](TEMPLATE.md) to `YYYY-MM-DD-short-slug.md` (the date-first name
+sorts chronologically and matches the GitHub Pages/Jekyll post convention, but Pages isn't set up yet).
+The front matter holds the title and date.

@@ -1,7 +1,7 @@
 ---
-title: "Day NN: <puzzle title>"
+title: "Whatever the post is about"
 date: 2026-12-NN
 ---
 
-<!-- Nadeem writes this. Ideas: the problem, how you approached it, which choices Claude made and whether
-you agree, anything interesting or surprising. -->
+<!-- Nadeem writes this. Write only when something is worth writing about: a problem, a choice Claude made,
+how the AI workflow felt, anything interesting. -->
