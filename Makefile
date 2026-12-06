@@ -19,7 +19,7 @@ DD = $(shell printf '%02d' $(N))
 lint: lint-py lint-go lint-java
 
 lint-py:
-	cd python && $(MISE) uv run ruff check . && $(MISE) uv run ruff format --check .
+	cd python && $(MISE) uv run ruff check . && $(MISE) uv run ruff format --check . && $(MISE) uv run pyright
 
 # gofmt -l exits 0 even when files need formatting, so fail if it prints anything.
 lint-go:
