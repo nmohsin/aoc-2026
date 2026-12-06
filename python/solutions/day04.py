@@ -17,7 +17,7 @@ def part1(text: str) -> int:
 
 
 def part2(text: str) -> int:
-    return 0
+    return min_period("".join(text.split()))
 
 
 if __name__ == "__main__":
