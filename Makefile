@@ -5,6 +5,10 @@ DAY ?= 00
 FORCE ?=
 INPUT ?= $(CURDIR)/inputs/day$(DD).txt
 MISE := mise exec --
+# pipefail so a failing solution isn't masked by the clipboard filter.
+SHELL := /bin/bash
+.SHELLFLAGS := -o pipefail -c
+CLIP := $(MISE) python $(CURDIR)/scripts/clip.py
 
 .PHONY: test test-py test-go test-java run run-py run-go run-java fetch new
 
@@ -26,13 +30,13 @@ test-java:
 run: run-py run-go run-java
 
 run-py:
-	@cd python && $(MISE) uv run python -m solutions.day$(DD) $(INPUT)
+	@cd python && $(MISE) uv run python -m solutions.day$(DD) $(INPUT) | $(CLIP)
 
 run-go:
-	@cd go && $(MISE) go run ./day$(DD) $(INPUT)
+	@cd go && $(MISE) go run ./day$(DD) $(INPUT) | $(CLIP)
 
 run-java:
-	@cd java && $(MISE) ./gradlew run -q --console=plain -Pday=$(DD) -Pinput=$(INPUT)
+	@cd java && $(MISE) ./gradlew run -q --console=plain -Pday=$(DD) -Pinput=$(INPUT) | $(CLIP)
 
 # Download inputs/dayNN.txt (cached; FORCE=1 to re-download). Cookie: ~/.config/aoc/session
 fetch:
