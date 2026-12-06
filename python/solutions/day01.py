@@ -12,7 +12,8 @@ def part1(text: str) -> int:
 
 
 def part2(text: str) -> int:
-    return 0
+    counts = Counter(ints(text))
+    return prod(sorted(counts, key=counts.get)[:3])
 
 
 if __name__ == "__main__":
