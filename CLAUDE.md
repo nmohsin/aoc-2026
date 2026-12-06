@@ -15,7 +15,10 @@ The point is to explore working *with* AI, so Nadeem leads on the thinking and C
    on Nadeem's behalf.
 5. **Lint (`make lint`), then commit locally after each part,** e.g. `day 03 part 1 (go)`. **Never push, and never add a remote,**
    unless Nadeem says so.
-6. **After each day,** append a 2–3 line entry to `NOTES.md` saying what helped and what didn't, for Nadeem to edit.
+6. **After each day,** write `notes/dayNN.md` from `notes/TEMPLATE.md`: a general log of what happened in the
+   session, what helped, what didn't, and any workflow changes, for Nadeem to edit. Add it to `notes/README.md`.
+   **Never write blog content.** `blog/` holds Nadeem's personal impressions, which he writes himself.
+   You may create the stub `blog/dayNN.md` from `blog/TEMPLATE.md` when asked, but leave the body empty.
 
 Nadeem decides the formulation and the style. Follow the style preferences below.
 Nadeem chooses the language each day. **The default is Python.**
@@ -46,6 +49,8 @@ Don't use `ls` in scripts or tools: it's aliased to `eza`, which hangs non-inter
 ```
 inputs/dayNN.txt                       gitignored puzzle inputs
 scripts/fetch.py, new.py, clip.py      behind make fetch / new / run (clipboard)
+notes/dayNN.md                         session log (Claude writes; Nadeem edits)
+blog/dayNN.md                          Nadeem's own posts (Claude never writes the content)
 python/  aoc/ (parse.py: read_input, ints; run.py: run())   solutions/dayNN.py   tests/test_dayNN.py
 go/      aoc/ (ReadInput, Ints)                      dayNN/main.go + main_test.go
 java/    src/main/java/aoc/{Aoc,DayNN}.java      src/test/java/aoc/DayNNTest.java

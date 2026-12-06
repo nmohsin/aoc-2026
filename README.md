@@ -14,4 +14,5 @@ Puzzle inputs go in `inputs/dayNN.txt` (gitignored, never committed).
 Layout: `python/solutions/dayNN.py` (+ `python/aoc/` helpers), `go/dayNN/` (+ `go/aoc/`),
 `java/src/main/java/aoc/DayNN.java` (+ `Aoc`).
 
-See CLAUDE.md for the working agreement with Claude, NOTES.md for the per-day log.
+See CLAUDE.md for the working agreement with Claude, [`notes/`](notes/) for the per-day session log and
+[`blog/`](blog/) for personal write-ups.
