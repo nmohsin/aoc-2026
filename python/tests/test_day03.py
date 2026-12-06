@@ -21,6 +21,18 @@ def test_part1(grid: str, expected: int):
     assert part1(grid) == expected
 
 
-@pytest.mark.skip(reason="TODO: add example + expected answer")
-def test_part2():
-    assert part2(EXAMPLES[0][0]) == 0
+EXAMPLES_2 = [
+    ("#...#\n.....\n.....\n.....\n#...#\n", 1),
+    (".#...\n....#\n.....\n#....\n...#.\n", 1),
+    ("..#..\n.....\n#...#\n.....\n..#..\n", 1),
+    ("....#..\n.......\n#......\n.......\n......#\n.......\n..#....\n", 1),
+    ("#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#\n", 6),
+    ("..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..\n", 6),
+    ("#.###\n.##.#\n##.##\n.#.#.\n.##.#\n", 5),
+    ("#######\n" * 7, 196),
+]
+
+
+@pytest.mark.parametrize(("grid", "expected"), EXAMPLES_2)
+def test_part2(grid: str, expected: int):
+    assert part2(grid) == expected

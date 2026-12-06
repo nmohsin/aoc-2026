@@ -1,25 +1,33 @@
 """Day 03: Foggy Forest."""
 
-from itertools import combinations
+from itertools import permutations
 
 from aoc.run import run
 
 
-def part1(text: str) -> int:
-    rows = [[c for c, ch in enumerate(line) if ch == "#"] for line in text.splitlines()]
-    trees = {(r, c) for r, cols in enumerate(rows) for c in cols}
+def count_squares(text: str, *, rotated: bool) -> int:
+    trees = {
+        (r, c) for r, line in enumerate(text.splitlines()) for c, ch in enumerate(line) if ch == "#"
+    }
     count = 0
-    for r, cols in enumerate(rows):
-        # Each pair in a row is a square's top edge; look down by its length.
-        for c1, c2 in combinations(cols, 2):
-            d = c2 - c1
-            if (r + d, c1) in trees and (r + d, c2) in trees:
-                count += 1
+    for (r1, c1), (r2, c2) in permutations(trees, 2):
+        dr, dc = r2 - r1, c2 - c1
+        # Count each square once, by its one edge pointing from horizontal-right
+        # (inclusive) up to vertical (exclusive); part 1 allows only flat edges.
+        if dc <= 0 or dr > 0 or (dr != 0 and not rotated):
+            continue
+        # The other two corners: the edge rotated 90 degrees anticlockwise.
+        if (r1 - dc, c1 + dr) in trees and (r2 - dc, c2 + dr) in trees:
+            count += 1
     return count
 
 
+def part1(text: str) -> int:
+    return count_squares(text, rotated=False)
+
+
 def part2(text: str) -> int:
-    return 0
+    return count_squares(text, rotated=True)
 
 
 if __name__ == "__main__":
