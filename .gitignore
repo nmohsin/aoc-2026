@@ -1,0 +1,26 @@
+# Puzzle inputs are personal - never commit them
+/inputs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Go
+/go/bin/
+*.test
+*.out
+
+# Java / Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+*.class
+
+# Editors / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
