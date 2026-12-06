@@ -26,6 +26,11 @@ hooks: ## Install the git pre-commit hook (runs lint + test + scaffold check)
 check-scaffold: ## Scaffold a throwaway day in every language and check it lints clean
 	@$(MISE) bash scripts/check_scaffold.sh
 
+# No Java formatter is set up, so fmt covers Python and Go only.
+fmt: ## Format and auto-fix: ruff format + ruff check --fix (python/, scripts/), gofmt -w
+	cd python && $(MISE) uv run ruff check --fix . ../scripts && $(MISE) uv run ruff format . ../scripts
+	cd go && $(MISE) gofmt -w .
+
 lint: lint-py lint-go lint-java ## Lint all languages
 
 lint-py: ## ruff + pyright (python/ and scripts/)
