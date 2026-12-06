@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PY_SOL = '''\
 """Day {n}: TODO puzzle title."""
+
 from aoc.run import run
 
 

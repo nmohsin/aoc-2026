@@ -10,11 +10,24 @@ SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -c
 CLIP := $(MISE) python $(CURDIR)/scripts/clip.py
 
-.PHONY: test test-py test-go test-java run run-py run-go run-java fetch new
+.PHONY: lint lint-py lint-go lint-java testtest-py test-go test-java run run-py run-go run-java fetch new
 
 # Day number as an integer (03 -> 3) and as two digits (3 -> 03) for file names.
 N = $(shell expr $(DAY) + 0)
 DD = $(shell printf '%02d' $(N))
+
+lint: lint-py lint-go lint-java
+
+lint-py:
+	cd python && $(MISE) uv run ruff check . && $(MISE) uv run ruff format --check .
+
+# gofmt -l exits 0 even when files need formatting, so fail if it prints anything.
+lint-go:
+	cd go && $(MISE) go vet ./... && test -z "$$($(MISE) gofmt -l .)"
+
+# build.gradle.kts compiles with -Xlint:all -Werror, so compiling is the lint.
+lint-java:
+	cd java && $(MISE) ./gradlew compileJava compileTestJava --console=plain -q
 
 test: test-py test-go test-java
 

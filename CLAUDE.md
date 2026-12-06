@@ -13,7 +13,7 @@ The point is to explore working *with* AI, so Nadeem leads on the thinking and C
    answer as a unit test (fill in the skipped stub from `make new`) and make it pass.
 4. **Run on the real input.** Use `make run-<lang> DAY=NN` and report the answer. **Never submit answers**
    on Nadeem's behalf.
-5. **Commit locally after each part,** e.g. `day 03 part 1 (go)`. **Never push, and never add a remote,**
+5. **Lint (`make lint`), then commit locally after each part,** e.g. `day 03 part 1 (go)`. **Never push, and never add a remote,**
    unless Nadeem says so.
 6. **After each day,** append a 2–3 line entry to `NOTES.md` saying what helped and what didn't, for Nadeem to edit.
 
@@ -34,7 +34,8 @@ Nadeem chooses the language each day. **The default is Python.**
 | `make fetch DAY=N [FORCE=1]` | Downloads `inputs/dayNN.txt`. Skips the download if the file is already there, and refuses before the puzzle unlocks (midnight US Eastern). |
 | `make new DAY=N LANG=py\|go\|java` | Scaffolds a solution and a test stub with skipped tests. The default language is py. |
 | `make test` | Runs every test suite (pytest, go test, Gradle/JUnit 5). Use `test-py`, `test-go` or `test-java` for one. |
-| `make run DAY=N` | Runs the day in every language. Use `run-py`, `run-go` or `run-java` for one. Add `INPUT=path` to use another file. |
+| `make lint` | Lints every language: ruff check + format (Python), go vet + gofmt (Go), `javac -Xlint:all -Werror` (Java). Use `lint-py`, `lint-go` or `lint-java` for one. Run it before committing. |
+| `make run DAY=N` | Runs the day in every language. Use `run-py`, `run-go` or `run-java` for one. Add `INPUT=path` to use another file. The last nonzero answer is copied to the clipboard. |
 
 Toolchains are pinned in `mise.toml` (Python, Go, Java 25 Temurin, uv) and the Makefile calls them through `mise exec`.
 In a non-interactive shell, prefix bare commands with `mise x --`.
@@ -44,8 +45,8 @@ Don't use `ls` in scripts or tools: it's aliased to `eza`, which hangs non-inter
 
 ```
 inputs/dayNN.txt                       gitignored puzzle inputs
-scripts/fetch.py, scripts/new.py       behind make fetch / make new
-python/  aoc/ (parse.py: read_input, ints; grid.py)   solutions/dayNN.py   tests/test_dayNN.py
+scripts/fetch.py, new.py, clip.py      behind make fetch / new / run (clipboard)
+python/  aoc/ (parse.py: read_input, ints; run.py: run(); grid.py)   solutions/dayNN.py   tests/test_dayNN.py
 go/      aoc/ (ReadInput, Ints; grid.go)              dayNN/main.go + main_test.go
 java/    src/main/java/aoc/{Aoc,Grid,DayNN}.java      src/test/java/aoc/DayNNTest.java
 ```

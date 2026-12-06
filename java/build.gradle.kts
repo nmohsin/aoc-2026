@@ -19,6 +19,11 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
+// Lint: compile with all javac warnings turned into errors.
+tasks.withType<JavaCompile> {
+    options.compilerArgs.addAll(listOf("-Xlint:all", "-Werror"))
+}
+
 tasks.test {
     useJUnitPlatform()
     testLogging { events("passed", "failed", "skipped") }

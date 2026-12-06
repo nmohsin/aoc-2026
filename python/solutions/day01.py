@@ -1,4 +1,5 @@
 """Day 01: Dusty Shed."""
+
 from collections import Counter
 from math import prod
 
