@@ -3,6 +3,7 @@
 
 Stub tests are skipped until you fill in the puzzle's example and expected answer.
 """
+
 import sys
 from pathlib import Path
 
@@ -46,7 +47,7 @@ def test_part2():
     assert part2(EXAMPLE) == 0
 '''
 
-GO_SOL = '''\
+GO_SOL = """\
 // Day {n}: TODO puzzle title.
 package main
 
@@ -69,9 +70,9 @@ func main() {{
 	fmt.Println(Part1(text))
 	fmt.Println(Part2(text))
 }}
-'''
+"""
 
-GO_TEST = '''\
+GO_TEST = """\
 package main
 
 import "testing"
@@ -92,9 +93,9 @@ func TestPart2(t *testing.T) {{
 		t.Fatalf("Part2 = %d, want %d", got, want)
 	}}
 }}
-'''
+"""
 
-JAVA_SOL = '''\
+JAVA_SOL = """\
 package aoc;
 
 /** Day {n}: TODO puzzle title. */
@@ -113,7 +114,7 @@ public final class Day{n} {{
         System.out.println(part2(text));
     }}
 }}
-'''
+"""
 
 JAVA_TEST = '''\
 package aoc;
@@ -171,7 +172,8 @@ def main() -> None:
     todo = files(lang, n)
     existing = [p for p in todo if p.exists()]
     if existing:
-        sys.exit("new: refusing to overwrite " + ", ".join(str(p.relative_to(ROOT)) for p in existing))
+        names = ", ".join(str(p.relative_to(ROOT)) for p in existing)
+        sys.exit(f"new: refusing to overwrite {names}")
     for path, template in todo.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(template.format(n=n, d=day))

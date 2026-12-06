@@ -4,6 +4,9 @@ Solutions in Python, Go and Java. Toolchains are pinned in `mise.toml`.
 
 - `mise install` — install pinned toolchains
 - `make fetch DAY=N [FORCE=1]` — download input (cookie in `~/.config/aoc/session`, optional `~/.config/aoc/user-agent`)
+- `make puzzle DAY=N` — print the puzzle text (prose and examples)
+- `make lint` — ruff + pyright, go vet + gofmt, javac -Xlint; `make hooks` installs the pre-commit hook
+- `make help` — list all targets
 - `make new DAY=N LANG=py|go|java` — scaffold a solution + skipped test stub
 - `make test` — run all three test suites
 - `make run DAY=NN` — run day NN in all languages against `inputs/dayNN.txt`

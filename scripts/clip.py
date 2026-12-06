@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Pass stdin through to stdout, then copy the last nonzero answer line to the clipboard (macOS pbcopy)."""
+"""Pass stdin through to stdout, then copy the last nonzero answer line (pbcopy)."""
+
 import shutil
 import subprocess
 import sys

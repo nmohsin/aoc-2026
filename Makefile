@@ -1,5 +1,5 @@
-# Advent of Code 2026. Toolchains come from mise.toml (run `mise install` once).
-# Usage: make test | make fetch DAY=3 | make new DAY=3 LANG=py | make run DAY=03 | make run-py DAY=03 INPUT=path
+# Advent of Code 2026. Toolchains come from mise.toml (run `mise install` once, then `make hooks`).
+# `make help` lists the targets.
 DAY ?= 00
 # LANG (py|go|java) is for make new; it defaults to py (an env locale LANG is ignored).
 FORCE ?=
@@ -10,26 +10,36 @@ SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -c
 CLIP := $(MISE) python $(CURDIR)/scripts/clip.py
 
-.PHONY: lint lint-py lint-go lint-java testtest-py test-go test-java run run-py run-go run-java fetch new
+.PHONY: help hooks check-scaffold lint lint-py lint-go lint-java test test-py test-go test-java run run-py run-go run-java fetch puzzle new
 
 # Day number as an integer (03 -> 3) and as two digits (3 -> 03) for file names.
 N = $(shell expr $(DAY) + 0)
 DD = $(shell printf '%02d' $(N))
 
-lint: lint-py lint-go lint-java
+help: ## List the targets
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/^([a-z-]+):.*## (.*)/  make \1\t\2/'
+	@echo "Variables: DAY=N  LANG=py|go|java (new)  INPUT=path (run)  FORCE=1 (fetch)"
 
-lint-py:
-	cd python && $(MISE) uv run ruff check . && $(MISE) uv run ruff format --check . && $(MISE) uv run pyright
+hooks: ## Install the git pre-commit hook (runs lint + test + scaffold check)
+	git config core.hooksPath scripts/hooks
+
+check-scaffold: ## Scaffold a throwaway day in every language and check it lints clean
+	@$(MISE) bash scripts/check_scaffold.sh
+
+lint: lint-py lint-go lint-java ## Lint all languages
+
+lint-py: ## ruff + pyright (python/ and scripts/)
+	cd python && $(MISE) uv run ruff check . ../scripts && $(MISE) uv run ruff format --check . ../scripts && $(MISE) uv run pyright
 
 # gofmt -l exits 0 even when files need formatting, so fail if it prints anything.
-lint-go:
+lint-go: ## go vet + gofmt
 	cd go && $(MISE) go vet ./... && test -z "$$($(MISE) gofmt -l .)"
 
 # build.gradle.kts compiles with -Xlint:all -Werror, so compiling is the lint.
-lint-java:
+lint-java: ## javac -Xlint:all -Werror
 	cd java && $(MISE) ./gradlew compileJava compileTestJava --console=plain -q
 
-test: test-py test-go test-java
+test: test-py test-go test-java ## Run all test suites
 
 test-py:
 	cd python && $(MISE) uv run pytest -q
@@ -40,7 +50,7 @@ test-go:
 test-java:
 	cd java && $(MISE) ./gradlew test --console=plain
 
-run: run-py run-go run-java
+run: run-py run-go run-java ## Run DAY in every language (last nonzero answer goes to the clipboard)
 
 run-py:
 	@cd python && $(MISE) uv run python -m solutions.day$(DD) $(INPUT) | $(CLIP)
@@ -51,10 +61,11 @@ run-go:
 run-java:
 	@cd java && $(MISE) ./gradlew run -q --console=plain -Pday=$(DD) -Pinput=$(INPUT) | $(CLIP)
 
-# Download inputs/dayNN.txt (cached; FORCE=1 to re-download). Cookie: ~/.config/aoc/session
-fetch:
+fetch: ## Download inputs/dayNN.txt (cached; FORCE=1 to re-download)
 	@$(MISE) python scripts/fetch.py $(N) $(if $(FORCE),--force)
 
-# Scaffold a solution + skipped test stub: make new DAY=NN LANG=py|go|java
-new:
+puzzle: ## Print the puzzle text for DAY (prose and examples only; no cookie handling by Claude)
+	@$(MISE) python scripts/puzzle.py $(N)
+
+new: ## Scaffold a solution + skipped test stub (LANG=py|go|java)
 	@$(MISE) python scripts/new.py $(N) $(if $(filter py go java,$(LANG)),$(LANG),py)
