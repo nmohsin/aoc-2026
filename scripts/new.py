@@ -10,9 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PY_SOL = '''\
 """Day {n}: TODO puzzle title."""
-import sys
-
-from aoc.parse import read_input
+from aoc.run import run
 
 
 def part1(text: str) -> int:
@@ -24,9 +22,7 @@ def part2(text: str) -> int:
 
 
 if __name__ == "__main__":
-    text = open(sys.argv[1]).read() if len(sys.argv) > 1 else read_input({d})
-    print(part1(text))
-    print(part2(text))
+    run({d}, part1, part2)
 '''
 
 PY_TEST = '''\

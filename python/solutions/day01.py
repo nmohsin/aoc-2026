@@ -1,9 +1,9 @@
 """Day 01: Dusty Shed."""
-import sys
 from collections import Counter
 from math import prod
 
-from aoc.parse import ints, read_input
+from aoc.parse import ints
+from aoc.run import run
 
 
 def part1(text: str) -> int:
@@ -17,6 +17,4 @@ def part2(text: str) -> int:
 
 
 if __name__ == "__main__":
-    text = open(sys.argv[1]).read() if len(sys.argv) > 1 else read_input(1)
-    print(part1(text))
-    print(part2(text))
+    run(1, part1, part2)
