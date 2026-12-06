@@ -1,7 +1,7 @@
 # Session notes
 
-A per-day log of what happened in each Claude session: the workflow, what helped, what didn't, and any
-tooling changes. Claude writes these (`notes/dayNN.md`) and Nadeem edits them. For Nadeem's own
-impressions, see [`../blog/`](../blog/).
+Dated logs of the important events in each session (`notes/YYYY-MM-DD.md`): what happened, what changed in
+the workflow, side questions, and moments worth writing about. Claude writes these as raw material and Nadeem
+edits them. For Nadeem's own write-ups, see [`../blog/`](../blog/).
 
-- [Day 01: Dusty Shed](day01.md)
+- [2026-12-06: setup and Day 1 (Dusty Shed)](2026-12-06.md)

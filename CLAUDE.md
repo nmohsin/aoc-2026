@@ -15,8 +15,9 @@ The point is to explore working *with* AI, so Nadeem leads on the thinking and C
 4. **Run on the real input** with `make run-<lang> DAY=NN` and report the answer. Nadeem submits answers himself.
 5. **Commit locally after each part,** e.g. `day 03 part 1 (go)`. The pre-commit hook (`make hooks`, once per clone)
    runs lint, tests and the scaffold check. Push, or add a remote, only when Nadeem says so.
-6. **After each day,** write `notes/dayNN.md` from `notes/TEMPLATE.md`: a log of what happened in the session,
-   what helped, what didn't, and workflow changes, for Nadeem to edit. Add it to `notes/README.md`.
+6. **At the end of each session,** write `notes/YYYY-MM-DD.md` from `notes/TEMPLATE.md`: a log of the important
+   events (ideas, results, mistakes, workflow changes, side questions), as raw material for Nadeem's blog.
+   If the date's file exists, append to it. Add new files to `notes/README.md`.
    `blog/` holds Nadeem's own posts, which he writes whenever he likes; leave its content to him.
 
 Nadeem decides the formulation, the style and the language each day. **The default language is Python.**
