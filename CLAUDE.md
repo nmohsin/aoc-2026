@@ -27,6 +27,8 @@ Nadeem decides the formulation, the style and the language each day. **The defau
 
 - Puzzle inputs live in `inputs/dayNN.txt` (gitignored). Keep them out of commits, full printouts and
   anything sent elsewhere (no web tools, no pastes). A few lines or summary stats are fine when debugging.
+- The repo is public. Never write real-input answers or stats from the input (counts, sizes) into
+  committed files such as `notes/` or `blog/`. Example answers from the puzzle text are fine.
 - `make fetch` and `make puzzle` handle the session cookie (`~/.config/aoc/session`) inside the scripts.
   Leave that file alone: don't read, print or copy it. If a fetch fails with 400/500, ask Nadeem to recopy it.
 
