@@ -15,7 +15,10 @@ The point is to explore working *with* AI, so Nadeem leads on the thinking and C
 4. **Run on the real input** with `make run-<lang> DAY=NN` and report the answer. Nadeem submits answers himself.
 5. **Commit locally after each part,** e.g. `day 03 part 1 (go)`. The pre-commit hook (`make hooks`, once per clone)
    runs lint, tests and the scaffold check; it only checks and never edits staged files. Run `make fmt` first
-   (ruff format + safe ruff fixes, gofmt, google-java-format). Push, or add a remote, only when Nadeem says so.
+   (ruff format + safe ruff fixes, gofmt, google-java-format). Once Nadeem declares a day's
+   problem done, push that day's commits (and any earlier unpushed ones) to `origin main` without asking again,
+   after checking the unpushed diff has no `inputs/` files and no real-input answers. Never force-push or add a
+   remote without him.
 6. **At the end of each session,** write `notes/YYYY-MM-DD.md` from `notes/TEMPLATE.md`: a log of the important
    events (ideas, results, mistakes, workflow changes, side questions), as raw material for Nadeem's blog.
    If the date's file exists, append to it. Add new files to `notes/README.md`.
