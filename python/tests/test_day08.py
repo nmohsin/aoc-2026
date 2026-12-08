@@ -1,6 +1,4 @@
-import pytest
-
-from solutions.day08 import extend, part1, part2
+from solutions.day08 import extend, letter, part1, part2
 
 EXAMPLE = """\
 Seed: abcde
@@ -18,6 +16,10 @@ def test_part1():
     assert part1(EXAMPLE) == "dceacbed"
 
 
-@pytest.mark.skip(reason="TODO: add example + expected answer")
+def test_letter_matches_simulation():
+    s = extend("abcde", 20_000)
+    assert "".join(letter("abcde", p) for p in range(len(s))) == s
+
+
 def test_part2():
-    assert part2(EXAMPLE) == 0
+    assert part2(EXAMPLE) == "edebcaac"
