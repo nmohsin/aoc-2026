@@ -1,6 +1,4 @@
-import pytest
-
-from solutions.day09 import part1, part2, solve_grid
+from solutions.day09 import part1, part2, solve_grid, solve_loop
 
 EXAMPLE = """\
 ...#..
@@ -64,6 +62,34 @@ def test_part1():
     assert part1(LARGE) == 1853455
 
 
-@pytest.mark.skip(reason="TODO: add example + expected answer")
+EXAMPLE_LOOP = """\
+F-7#F7
+L7|FJ|
+FJLJFJ
+L7F7L7
+FJ|L7|
+L-J#LJ
+"""
+
+LARGE_LOOP = """\
+F7F-7F7F-7
+|||FJ||L7|
+||||FJL-J|
+|LJLJF---J
+L--7#L---7
+F--JF-7F7|
+|F7#L7||||
+|||F7|LJLJ
+|||||L---7
+LJLJL----J
+"""
+
+
+def test_solve_loop():
+    assert solve_loop(EXAMPLE)[0] == EXAMPLE_LOOP.splitlines()
+    assert solve_loop(LARGE)[0] == LARGE_LOOP.splitlines()
+
+
 def test_part2():
-    assert part2(EXAMPLE) == 0
+    assert part2(EXAMPLE) == 662985
+    assert part2(LARGE) == 2663193
