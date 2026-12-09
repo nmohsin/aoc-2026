@@ -5,4 +5,4 @@ the workflow, side questions, and moments worth writing about. Claude writes the
 edits them. For Nadeem's own write-ups, see [`../blog/`](../blog/).
 
 - [2026-12-06: setup and Day 1 (Dusty Shed)](2026-12-06.md)
-- [2026-12-08: Day 8 (Word Pass)](2026-12-08.md)
+- [2026-12-08: Day 8 (Word Pass) and Day 9 (Peaceful Parlor)](2026-12-08.md)
