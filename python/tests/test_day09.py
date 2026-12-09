@@ -86,8 +86,8 @@ LJLJL----J
 
 
 def test_solve_loop():
-    assert solve_loop(EXAMPLE)[0] == EXAMPLE_LOOP.splitlines()
-    assert solve_loop(LARGE)[0] == LARGE_LOOP.splitlines()
+    assert solve_loop(EXAMPLE) == EXAMPLE_LOOP.splitlines()
+    assert solve_loop(LARGE) == LARGE_LOOP.splitlines()
 
 
 def test_part2():

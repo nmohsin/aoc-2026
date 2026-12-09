@@ -1,6 +1,5 @@
 """Day 09: Peaceful Parlor."""
 
-import copy
 from collections import deque
 
 from aoc.run import run
@@ -60,12 +59,6 @@ class Board:
                     self.set(i, d, PRESENT if d in SHAPES[ch] else ABSENT)
         self.queue.extend(self.tiles)
         self.propagate()
-
-    def copy(self) -> Board:
-        b = copy.copy(self)
-        b.edges, b.other, b.size = self.edges[:], self.other[:], self.size[:]
-        b.queue = deque()
-        return b
 
     def _idx(self, i: int, d: str) -> int:
         if d == "R":
@@ -134,19 +127,6 @@ class Board:
                 if s == UNKNOWN:
                     self.set(i, d, fill)
 
-    def pick(self) -> tuple[int, str] | None:
-        """An unknown edge to branch on: prefer the open end of the longest chain."""
-        best, fallback = None, None
-        for i in self.tiles:
-            unknown = [d for d in DIRS if self.get(i, d) == UNKNOWN]
-            if not unknown:
-                continue
-            if fallback is None:
-                fallback = (i, unknown[0])
-            if self.degree(i) == 1 and (best is None or self.size[i] > self.size[best[0]]):
-                best = (i, unknown[0])
-        return best or fallback
-
     def unknown_tiles(self) -> int:
         return sum(any(self.get(i, d) == UNKNOWN for d in DIRS) for i in self.tiles)
 
@@ -170,33 +150,11 @@ def solve_grid(text: str) -> list[str]:
     return Board(text, loop_rule=False).grid()
 
 
-def solve_loop(text: str) -> tuple[list[str], int, int]:
-    """Part 2: complete the board into one closed loop.
-
-    Returns (grid, unknown tiles left after rules 1-3 alone, number of guesses).
-    """
-    start = Board(text, loop_rule=True)
-    unknown_after_rules = start.unknown_tiles()
-    guesses = 0
-    stack = [start]
-    while stack:
-        b = stack.pop()
-        choice = b.pick()
-        if choice is None:
-            if b.closed:
-                return b.grid(), unknown_after_rules, guesses
-            continue
-        guesses += 1
-        i, d = choice
-        for state in (ABSENT, PRESENT):  # PRESENT is pushed last, so tried first
-            c = b.copy()
-            try:
-                c.set(i, d, state)
-                c.propagate()
-            except Contradiction:
-                continue
-            stack.append(c)
-    raise ValueError("no single loop exists")
+def solve_loop(text: str) -> list[str]:
+    """Part 2: complete the board into one closed loop using rules 1-3 alone."""
+    b = Board(text, loop_rule=True)
+    assert b.closed and b.unknown_tiles() == 0, "rules 1-3 did not force a single loop"
+    return b.grid()
 
 
 def score(grid: list[str]) -> int:
@@ -213,7 +171,7 @@ def part1(text: str) -> int:
 
 
 def part2(text: str) -> int:
-    return score(solve_loop(text)[0])
+    return score(solve_loop(text))
 
 
 if __name__ == "__main__":
