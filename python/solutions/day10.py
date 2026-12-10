@@ -1,5 +1,6 @@
 """Day 10: Icy Expanse."""
 
+import heapq
 import math
 from collections import deque
 
@@ -65,8 +66,54 @@ def part1(text: str) -> int:
     return math.prod(min_moves(region) for region in text.strip().split("\n\n"))
 
 
+def broadcast_moves(region: str) -> int:
+    """Fewest broadcast instructions until every robot sits on a shelter.
+
+    Each robot is sealed in its own compartment with one shelter, so robots
+    never interact. A* over the tuple of robot positions, with heuristic
+    max over robots of distance to shelter (admissible: one instruction
+    moves each robot at most one step).
+    """
+    grid = region.strip("\n").splitlines()
+    cells = [(r, c) for r, row in enumerate(grid) for c, ch in enumerate(row) if ch != "#"]
+    index = {p: i for i, p in enumerate(cells)}
+    steps = ((-1, 0), (1, 0), (0, -1), (0, 1))
+    move = [[index.get((r + dr, c + dc), index[r, c]) for r, c in cells] for dr, dc in steps]
+
+    # h[i]: distance from cell i to the nearest shelter (its compartment's own).
+    h = [INF] * len(cells)
+    queue = deque(i for i, (r, c) in enumerate(cells) if grid[r][c] == "S")
+    for i in queue:
+        h[i] = 0
+    while queue:
+        i = queue.popleft()
+        for table in move:
+            j = table[i]
+            if h[j] == INF:
+                h[j] = h[i] + 1
+                queue.append(j)
+
+    start = tuple(i for i, (r, c) in enumerate(cells) if grid[r][c] == "@")
+    assert all(h[i] != INF for i in start), "some robot cannot reach a shelter"
+
+    best = {start: 0}
+    heap = [(max(h[i] for i in start), 0, start)]
+    while heap:
+        f, g, state = heapq.heappop(heap)
+        if g > best[state]:
+            continue
+        if f == g:  # heuristic is 0: every robot is on its shelter
+            return g
+        for table in move:
+            nxt = tuple(table[i] for i in state)
+            if g + 1 < best.get(nxt, INF):
+                best[nxt] = g + 1
+                heapq.heappush(heap, (g + 1 + max(h[i] for i in nxt), g + 1, nxt))
+    raise AssertionError("no instruction sequence shelters every robot")
+
+
 def part2(text: str) -> int:
-    return 0
+    return math.prod(broadcast_moves(region) for region in text.strip().split("\n\n"))
 
 
 if __name__ == "__main__":

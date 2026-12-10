@@ -1,6 +1,6 @@
 import pytest
 
-from solutions.day10 import min_moves, part1, part2
+from solutions.day10 import broadcast_moves, min_moves, part1, part2
 
 REGION_1 = """\
 ###################
@@ -46,6 +46,10 @@ def test_part1():
     assert part1(EXAMPLE) == 48384
 
 
-@pytest.mark.skip(reason="TODO: add example + expected answer")
+@pytest.mark.parametrize(("region", "expected"), [(REGION_1, 21), (REGION_2, 16), (REGION_3, 34)])
+def test_broadcast_moves(region: str, expected: int):
+    assert broadcast_moves(region) == expected
+
+
 def test_part2():
-    assert part2(EXAMPLE) == 0
+    assert part2(EXAMPLE) == 11424
