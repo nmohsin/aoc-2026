@@ -108,6 +108,7 @@ def part1(text: str) -> int:
 
 
 def part2(text: str) -> int:
+    """The last day has no part 2."""
     return 0
 
 
